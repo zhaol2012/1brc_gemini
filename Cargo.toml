@@ -1,0 +1,11 @@
+[package]
+name = "rust-one-billion-row"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+memchr = "2.8.0"
+memmap2 = "0.9.10"
+rand = "0.10.0"
+rayon = "1.11.0"
+rustc-hash = "2.1.2"
