@@ -1,8 +1,15 @@
+use anyhow::{Context, Result};
 use std::fs::File;
 use std::io::{BufWriter, Write};
 use rand::prelude::*;
+use indicatif::ProgressBar;
 
-fn main() -> std::io::Result<()> {
+/// Generates a "measurements.txt" file with 10 million random temperature measurements.
+///
+/// # Errors
+///
+/// Returns an error if the file cannot be created or written to.
+fn main() -> Result<()> {
     let stations = [
         "Abidjan", "Adelaide", "Algiers", "Amsterdam", "Anadyr", "Ankara", "Antananarivo", "Asuncion", "Athens", "Atiu",
         "Auckland", "Austin", "Baghdad", "Baku", "Bamako", "Bangkok", "Bangui", "Banjul", "Barcelona", "Basra", "Bata",
@@ -49,16 +56,21 @@ fn main() -> std::io::Result<()> {
         "Yokohama", "Zambia", "Zürich"
     ];
 
-    let file = File::create("measurements.txt")?;
+    let file = File::create("measurements.txt").context("failed to create measurements.txt")?;
     let mut writer = BufWriter::new(file);
 
     let mut rng = rand::rng();
 
+    let pb = ProgressBar::new(10_000_000);
+    pb.set_message("Generating measurements");
+
     for _ in 0..10_000_000 {
-        let station = stations.choose(&mut rng).unwrap();
+        let station = stations.choose(&mut rng).expect("stations list is not empty");
         let temp = rng.random_range(-999..1000) as f32 / 10.0;
-        writeln!(writer, "{};{:.1}", station, temp)?;
+        writeln!(writer, "{};{:.1}", station, temp).context("failed to write measurement")?;
+        pb.inc(1);
     }
+    pb.finish_with_message("Generation complete");
 
     Ok(())
 }

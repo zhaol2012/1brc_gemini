@@ -4,8 +4,11 @@ version = "0.1.0"
 edition = "2024"
 
 [dependencies]
+anyhow = "1.0.102"
+indicatif = { version = "0.18.4", features = ["rayon"] }
 memchr = "2.8.0"
 memmap2 = "0.9.10"
 rand = "0.10.0"
 rayon = "1.11.0"
 rustc-hash = "2.1.2"
+thiserror = "2.0.18"
